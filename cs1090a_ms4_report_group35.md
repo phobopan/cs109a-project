@@ -76,7 +76,7 @@ them. A model can therefore look strong simply by learning which beaches are dir
 why our benchmark is each beach's *own* running median rather than a global one: we wanted
 the bar to already contain the easy part of the signal.
 
-![**Figure 1.** The shape of the problem. **(a)** Litter totals across all 5,879 surveys, log scale; median 227 items, maximum 223,437, zero-count surveys omitted. **(b)** Each survey against the previous one at the same beach. **(c)** The same pair with each beach's own mean removed. The tight band in (b) becomes a cloud in (c): most of the predictability is *between* beaches, not within them.](figures/ms4_fig1_target_and_structure.png){width=100%}
+![The shape of the problem. **(a)** Litter totals across all 5,879 surveys, log scale; median 227 items, maximum 223,437, zero-count surveys omitted. **(b)** Each survey against the previous one at the same beach. **(c)** The same pair with each beach's own mean removed. The tight band in (b) becomes a cloud in (c): most of the predictability is *between* beaches, not within them.](figures/ms4_fig1_target_and_structure.png){width=100%}
 
 
 Two further issues were corrected during cleaning. Litter codes introduced in 2015 and 2018
@@ -170,7 +170,7 @@ throughout the temporal design because its 2021–2023 test period is easier tha
 the per-beach split produces; each model should be compared only against its own
 benchmark.)
 
-![**Figure 2.** The headline comparison under both split designs (per-beach test n=1,050; temporal test n=1,014). **(a)** Test MAE; read each model against the benchmark bar of its own color, since the two designs score different test periods. **(b)** The same results as paired-bootstrap differences from the benchmark, with 95% intervals. The final model clears the benchmark on the per-beach split and ties on the temporal one; the Milestone 3 linear model clears it on both.](figures/ms4_fig2_results.png){width=100%}
+![The headline comparison under both split designs (per-beach test n=1,050; temporal test n=1,014). **(a)** Test MAE; read each model against the benchmark bar of its own color, since the two designs score different test periods. **(b)** The same results as paired-bootstrap differences from the benchmark, with 95% intervals. The final model clears the benchmark on the per-beach split and ties on the temporal one; the Milestone 3 linear model clears it on both.](figures/ms4_fig2_results.png){width=100%}
 
 
 **Selection overfitting is visible in the open.** On the temporal validation set, gradient
@@ -187,7 +187,7 @@ Section 3 reappearing inside the model: most of what it knows is *which beach th
 six composition features rank near the bottom, at 0.003 and below, and do not earn their
 place — they help marginally under one split and slightly hurt under the other.
 
-![**Figure 3.** What the extra modeling did and did not achieve. **(a)** Under the temporal design, gradient boosting leads linear regression by 105 MAE on validation and loses to it on test — selection overfitting in plain view, and the reason a two-way split would have misled us. **(b)** Permutation importance on the test set: mean over ten shuffles, whiskers one standard deviation. Two features carry nearly all of it; the new composition features rank last.](figures/ms4_fig3_model_behaviour.png){width=100%}
+![What the extra modeling did and did not achieve. **(a)** Under the temporal design, gradient boosting leads linear regression by 105 MAE on validation and loses to it on test — selection overfitting in plain view, and the reason a two-way split would have misled us. **(b)** Permutation importance on the test set: mean over ten shuffles, whiskers one standard deviation. Two features carry nearly all of it; the new composition features rank last.](figures/ms4_fig3_model_behaviour.png){width=100%}
 
 
 **Table 2. Test error by how the survey was measured.**
@@ -205,7 +205,7 @@ predict an unreliable quantity reliably. Error by beach litter level is comparat
 percentage terms (6–14% improvement across quartiles), so the model helps clean and dirty
 beaches alike.
 
-![**Figure 4.** Where the error lives. **(a)** Predicted against actual counts on the test set, log–log, with the identity line. The scatter sits above the line on the left and below it on the right: the model pulls predictions toward each beach's usual level, which is what minimizing MAE rewards. **(b)** Absolute error by measurement type, on a log scale. The 158 transect-estimated surveys account for nearly all of the large errors.](figures/ms4_fig4_diagnostics.png){width=100%}
+![Where the error lives. **(a)** Predicted against actual counts on the test set, log–log, with the identity line. The scatter sits above the line on the left and below it on the right: the model pulls predictions toward each beach's usual level, which is what minimizing MAE rewards. **(b)** Absolute error by measurement type, on a log scale. The 158 transect-estimated surveys account for nearly all of the large errors.](figures/ms4_fig4_diagnostics.png){width=100%}
 
 
 # 6. Conclusions and discussion

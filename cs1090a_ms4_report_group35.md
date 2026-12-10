@@ -262,6 +262,9 @@ ceiling. That is a general property of environmental monitoring data, and it sug
 investment in consistent measurement would buy more predictive accuracy here than any
 further modeling would.
 
+# AI Usage
+We primarily used Claude Code to assist with generating the modeling pipeline, and to suggest next steps for the project based upon our results at each milestone. All EDA and feature composition steps were done without the use of AI. For any code in the model training pipeline, as well as summary text that AI generated, we fully read through the results and steps to ensure that there was no data leakage, unsound conclusions, or incorrect assumptions. 
+
 # References
 
 1. OSPAR Commission. *Beach Litter Monitoring Database*. https://beachlitter.ospar.org/

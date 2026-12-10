@@ -139,6 +139,49 @@ def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+# Material groups used for composition features. These six cover about 96% of
+# all recorded items; the remainder are too sparse to estimate a stable share.
+COMPOSITION_GROUPS = ["Plastic", "San", "Paper", "Metal", "Wood", "Glass"]
+
+
+def add_composition_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Each beach's litter mix, averaged over its *earlier* surveys.
+
+    Two beaches can record the same number of items and be polluted by
+    different things -- one by packaging, another by fishing gear -- and that
+    difference may carry information the total does not. The share is averaged
+    over the beach's history rather than taken from the previous survey alone,
+    because a single survey's mix is noisy and the thing we want to capture is
+    a property of the site.
+
+    Shifted by one survey, so a row never sees its own composition. The row's
+    own shares would leak: they are computed from the counts that sum to the
+    target.
+    """
+    from .data import count_columns
+
+    df = df.sort_values([BEACH, "date"]).copy()
+    groups: dict[str, list] = {}
+    for column in count_columns(df):
+        groups.setdefault(str(column).split(":")[0], []).append(column)
+
+    # A survey with no litter at all has no meaningful composition.
+    denominator = df[TARGET].replace(0, np.nan)
+    for group in COMPOSITION_GROUPS:
+        columns = groups.get(group, [])
+        if not columns:
+            continue
+        share = df[columns].sum(axis=1) / denominator
+        df[f"share_{group.lower()}_to_date"] = (
+            df.assign(_share=share).groupby(BEACH)["_share"]
+            .apply(lambda s: s.shift(1).expanding().mean())
+            .reset_index(level=0, drop=True)
+        )
+    return df
+
+
+COMPOSITION_FEATURES = [f"share_{g.lower()}_to_date" for g in COMPOSITION_GROUPS]
+
 NUMERIC_FEATURES = [
     "prev_log_total_1", "prev_log_total_2", "beach_log_median_to_date",
     "beach_log_std_to_date", "days_since_prev", "surveys_so_far",
@@ -154,6 +197,7 @@ def build_features(panel: pd.DataFrame) -> pd.DataFrame:
     df = add_coordinates(panel)
     df = add_history_features(df)
     df = add_calendar_features(df)
+    df = add_composition_features(df)
     return df
 
 

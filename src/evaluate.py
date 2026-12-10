@@ -76,6 +76,31 @@ def per_beach_split(df: pd.DataFrame, holdout_frac: float = 0.25
     return ~is_test, is_test
 
 
+def per_beach_split_three(df: pd.DataFrame, val_frac: float = 0.2,
+                          test_frac: float = 0.2
+                          ) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """Split each beach's surveys in time into train, validation and test.
+
+    Milestone 3 used a two-way split and reported on the holdout once, which is
+    honest only while nothing is selected against it. Comparing model families
+    and tuning hyperparameters means selecting, so the holdout stops being an
+    unbiased estimate the moment it picks a winner. Here validation carries the
+    tuning and model choice, and test is scored once at the very end.
+
+    Each beach contributes its earliest surveys to training, the next block to
+    validation and its most recent to test, so every split is forward in time
+    within a beach and no beach is missing from any of the three.
+    """
+    df = _ordered(df)
+    rank = df.groupby(BEACH).cumcount()
+    size = df.groupby(BEACH)[TARGET].transform("size")
+    position = rank / size
+
+    train = position < (1.0 - val_frac - test_frac)
+    test = position >= (1.0 - test_frac)
+    return train, ~train & ~test, test
+
+
 def date_split(df: pd.DataFrame, train_end: int = 2018, val_end: int = 2020
                ) -> tuple[pd.Series, pd.Series, pd.Series]:
     """Global cut by calendar year: the stricter, cold-start-prone split.

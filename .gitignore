@@ -21,4 +21,9 @@ Untitled*.ipynb
 
 # macOS
 .DS_Store
-figures/
+
+# Scratch figures stay out, but the figures the Milestone 4 report embeds are
+# tracked, so `pandoc cs1090a_ms4_report_group35.md` works from a fresh clone.
+figures/*
+!figures/ms4_*.png
+!figures/ms4_numbers.json

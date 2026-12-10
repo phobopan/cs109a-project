@@ -1,0 +1,122 @@
+{
+  "per_beach": {
+    "final": 787.8522228881452,
+    "ms3": 807.5739636683992,
+    "bench": 848.1386333333334,
+    "prev": 1323.511104761905
+  },
+  "temporal": {
+    "final": 625.089224448598,
+    "ms3": 608.7133368935359,
+    "bench": 659.4422337278107,
+    "prev": 1026.420443786982
+  },
+  "ci": {
+    "pb_final_vs_bench": {
+      "difference": -60.28641044518834,
+      "ci_low": -109.75991101458335,
+      "ci_high": -16.57566388465724,
+      "verdict": "better"
+    },
+    "pb_ms3_vs_bench": {
+      "difference": -40.564669664934186,
+      "ci_low": -67.30685808798678,
+      "ci_high": -14.545529890106636,
+      "verdict": "better"
+    },
+    "t_final_vs_bench": {
+      "difference": -34.35300927921265,
+      "ci_low": -87.77206882570256,
+      "ci_high": 16.39982398288049,
+      "verdict": "tie"
+    },
+    "t_ms3_vs_bench": {
+      "difference": -50.728896834274614,
+      "ci_low": -77.26127156381055,
+      "ci_high": -26.988888913470912,
+      "verdict": "better"
+    }
+  },
+  "slope": {
+    "gbm_val": 708.069528279838,
+    "gbm_test": 625.089224448598,
+    "lin_val": 813.3864210107671,
+    "lin_test": 608.7133368935359
+  },
+  "n": {
+    "pb_test": 1050,
+    "t_test": 1014
+  },
+  "corr": {
+    "pooled": 0.7021592399723455,
+    "within": 0.27736061243451454,
+    "skew": 30.137724685209207,
+    "median": 227.0,
+    "max": 223436.68
+  },
+  "n_zero_surveys": 21,
+  "importance": [
+    {
+      "feature": "beach_log_median_to_date",
+      "importance": 0.2771,
+      "sd": 0.0123
+    },
+    {
+      "feature": "prev_log_total_1",
+      "importance": 0.1174,
+      "sd": 0.008
+    },
+    {
+      "feature": "Period",
+      "importance": 0.0161,
+      "sd": 0.005
+    },
+    {
+      "feature": "prev_log_total_2",
+      "importance": 0.0159,
+      "sd": 0.003
+    },
+    {
+      "feature": "longitude",
+      "importance": 0.0134,
+      "sd": 0.0024
+    },
+    {
+      "feature": "days_since_prev",
+      "importance": 0.0085,
+      "sd": 0.0027
+    },
+    {
+      "feature": "beach_log_std_to_date",
+      "importance": 0.0058,
+      "sd": 0.0021
+    },
+    {
+      "feature": "latitude",
+      "importance": 0.004,
+      "sd": 0.0017
+    },
+    {
+      "feature": "share_metal_to_date",
+      "importance": 0.0033,
+      "sd": 0.0014
+    },
+    {
+      "feature": "share_plastic_to_date",
+      "importance": 0.0018,
+      "sd": 0.0019
+    }
+  ],
+  "measurement": {
+    "counted": {
+      "n": 892,
+      "model_MAE": 230.3,
+      "bench_MAE": 261.4
+    },
+    "transect-estimated": {
+      "n": 158,
+      "model_MAE": 3935.7,
+      "bench_MAE": 4160.6
+    }
+  }
+}

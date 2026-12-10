@@ -252,16 +252,18 @@ numbers["importance"] = imp.round(4).to_dict("records")
 
 fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.7))
 
-for label, vals, colour in [("Gradient boosting", (gbm_val, gbm_test), C1),
-                            ("Linear regression", (lin_val, lin_test), C2)]:
+for label, vals, colour, dy in [("Gradient boosting", (gbm_val, gbm_test), C1, 16),
+                                ("Linear regression", (lin_val, lin_test), C2, -22)]:
     ax[0].plot([0, 1], vals, "-o", color=colour, lw=2.0, ms=6,
                markeredgecolor="white", markeredgewidth=1.0, label=label)
-    ax[0].annotate(f"{vals[0]:,.0f}", (-0.04, vals[0]), ha="right", va="center",
+    ax[0].annotate(f"{vals[0]:,.0f}", (-0.05, vals[0]), ha="right", va="center",
                    fontsize=7.5, color=colour)
-    ax[0].annotate(f"{vals[1]:,.0f}", (1.04, vals[1]), ha="left", va="center",
+    ax[0].annotate(f"{vals[1]:,.0f}", (1.05, vals[1] + dy), ha="left", va="center",
                    fontsize=7.5, color=colour)
 ax[0].set_xticks([0, 1]); ax[0].set_xticklabels(["validation", "test"])
-ax[0].set_xlim(-0.32, 1.32)
+ax[0].set_xlim(-0.34, 1.34)
+# Zero baseline: the axis must not exaggerate the gap between the two models.
+ax[0].set_ylim(0, 900)
 ax[0].set_ylabel("MAE (items)")
 ax[0].set_title("(a) Validation to test, temporal split", loc="left")
 ax[0].legend(loc="lower left", fontsize=7.5)

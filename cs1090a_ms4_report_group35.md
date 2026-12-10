@@ -8,7 +8,7 @@ date: "December 2026"
 # 1. Background and motivation
 
 Marine litter is a monitoring problem before it is a cleanup problem. Under the OSPAR
-Convention, volunteers across thirteen North-East Atlantic countries walk fixed 100-metre
+Convention, volunteers across thirteen North-East Atlantic countries walk fixed 100-meter
 stretches of beach several times a year and classify every item they find into roughly 120
 categories. The resulting database is one of the longest-running standardized records of
 coastal pollution anywhere, and it exists because cleanup and enforcement budgets are
@@ -30,19 +30,19 @@ throughout.
 # 2. Problem statement
 
 **Question.** For beaches in the OSPAR monitoring network with at least eight recorded
-surveys, can the total litter count of a beach's *next* standardized 100-metre survey be
+surveys, can the total litter count of a beach's *next* standardized 100-meter survey be
 predicted using only information available *before* that survey takes place, with a lower
 mean absolute error than the beach's own running median?
 
-**Unit of observation.** One survey: one beach, on one date, walked under the OSPAR 100-metre
-protocol. We excluded the parallel 1-kilometre protocol, whose counts are not comparable.
+**Unit of observation.** One survey: one beach, on one date, walked under the OSPAR 100-meter
+protocol. We excluded the parallel 1-kilometer protocol, whose counts are not comparable.
 
 **Target.** The total number of litter items recorded in that survey. Because the
 distribution is extreme, we model `log1p(total)` and convert predictions back to counts
 before scoring.
 
-**Benchmark.** The beach's own running median — the median of every earlier survey at that
-beach. Section 3 explains why a global average would be too easy a bar.
+**Benchmark.** The beach's own running median (the median of every earlier survey at that
+beach).
 
 # 3. Data and exploratory analysis
 
@@ -59,11 +59,11 @@ modeling choice did.
 maximum of 223,437 — roughly 980 times the median (Figure 1a). This drove two decisions: we
 model the log of the target, and we report **mean absolute error rather than RMSE**. The
 worst 1% of surveys account for about 99% of total squared error, so RMSE would rank models
-almost entirely by their behaviour on a handful of observations.
+almost entirely by their behavior on a handful of observations.
 
 **Those extreme observations are estimates, not counts.** 759 surveys have *fractional*
 totals, which a count cannot have. The surveyors' own free-text notes explain why: where
-litter is too dense to count, they measure a one-metre transect and scale it to 100 metres.
+litter is too dense to count, they measure a one-meter transect and scale it to 100 meters.
 The five largest surveys in the dataset are all one Swedish beach measured this way. OSPAR's
 own protocol-deviation flag does not capture this — 741 of the 759 are flagged "No" — so we
 derive an indicator from whether the total is fractional. This finding reappears in our
@@ -170,7 +170,7 @@ throughout the temporal design because its 2021–2023 test period is easier tha
 the per-beach split produces; each model should be compared only against its own
 benchmark.)
 
-![**Figure 2.** The headline comparison under both split designs (per-beach test n=1,050; temporal test n=1,014). **(a)** Test MAE; read each model against the benchmark bar of its own colour, since the two designs score different test periods. **(b)** The same results as paired-bootstrap differences from the benchmark, with 95% intervals. The final model clears the benchmark on the per-beach split and ties on the temporal one; the Milestone 3 linear model clears it on both.](figures/ms4_fig2_results.png){width=100%}
+![**Figure 2.** The headline comparison under both split designs (per-beach test n=1,050; temporal test n=1,014). **(a)** Test MAE; read each model against the benchmark bar of its own color, since the two designs score different test periods. **(b)** The same results as paired-bootstrap differences from the benchmark, with 95% intervals. The final model clears the benchmark on the per-beach split and ties on the temporal one; the Milestone 3 linear model clears it on both.](figures/ms4_fig2_results.png){width=100%}
 
 
 **Selection overfitting is visible in the open.** On the temporal validation set, gradient
@@ -200,12 +200,12 @@ place — they help marginally under one split and slightly hurt under the other
 Error is seventeen times higher on transect-estimated surveys, which are 15% of the test
 set and occupy the whole right tail of the error distribution (Figure 4b). This is the
 Section 3 measurement finding playing out as predicted, and it is a limit of the data rather
-than of the model: those targets are extrapolations from a one-metre strip, and no model can
+than of the model: those targets are extrapolations from a one-meter strip, and no model can
 predict an unreliable quantity reliably. Error by beach litter level is comparatively flat in
 percentage terms (6–14% improvement across quartiles), so the model helps clean and dirty
 beaches alike.
 
-![**Figure 4.** Where the error lives. **(a)** Predicted against actual counts on the test set, log–log, with the identity line. The scatter sits above the line on the left and below it on the right: the model pulls predictions toward each beach's usual level, which is what minimising MAE rewards. **(b)** Absolute error by measurement type, on a log scale. The 158 transect-estimated surveys account for nearly all of the large errors.](figures/ms4_fig4_diagnostics.png){width=100%}
+![**Figure 4.** Where the error lives. **(a)** Predicted against actual counts on the test set, log–log, with the identity line. The scatter sits above the line on the left and below it on the right: the model pulls predictions toward each beach's usual level, which is what minimizing MAE rewards. **(b)** Absolute error by measurement type, on a log scale. The 158 transect-estimated surveys account for nearly all of the large errors.](figures/ms4_fig4_diagnostics.png){width=100%}
 
 
 # 6. Conclusions and discussion

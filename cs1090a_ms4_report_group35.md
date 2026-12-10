@@ -66,7 +66,7 @@ why our benchmark is each beach's *own* running median rather than a global one;
 ![Visualizing the extreme skews and across-beach correlations. **(a)** Litter totals across all 5,879 surveys, log scale; median 227 items, maximum 223,437, zero-count surveys omitted. **(b)** Each survey against the previous one at the same beach. **(c)** The same pair with each beach's own mean removed. The tight band in (b) becomes a cloud in (c): most of the predictability is *between* beaches, not within them.](figures/ms4_fig1_target_and_structure.png){width=100%}
 
 
-Two further issues were corrected during cleaning. subdivided older codes, and these older codes were still present in the data with their associated counts. This means that some counts were effectively doubled, so summing every numeric column inflates the total by about 21%; where both are present the children sum exactly to the
+Two further issues were corrected during cleaning. Litter codes introduced in 2015 and 2018 that changed how previous surveys were logged subdivided older codes, and these older codes were still present in the data with their associated counts. This means that some counts were effectively doubled, so summing every numeric column inflates the total by about 21%; where both are present the children sum exactly to the
 parent in 97–99% of rows, so we treat the parent as authoritative and fall back to the
 sub-codes only where it is blank. Separately, the identifier `UK059` turned out to cover two
 physically different beaches 78 km apart; it was the only such case among the 243 beaches
@@ -173,7 +173,7 @@ beaches alike.
 
 # 6. Conclusions and discussion
 
-**Overall conclusion** For OSPAR beaches with at least eight recorded surveys, the next
+**Overall conclusion.** For OSPAR beaches with at least eight recorded surveys, the next
 survey's litter count can be predicted from prior history, season and location with a mean
 absolute error between 0% and 7% below the beach's own running median, depending on how
 strictly the train/test split is drawn. The previous survey's count — the intuitive
@@ -210,7 +210,7 @@ There are issues, however, with relying on a model for forecasting. If a model c
 With that said, the majority of our model's issues came from noise included within the data, and its performance was limited by the quality of the information collected by the surveyors. This indicates that investment in consistent measurement and further standardization of collection protocols could contribute more credence to a model than any tuning decisions made after the fact.
 
 # AI Usage
-We primarily used Claude Code to assist with generating the modeling pipeline, and to suggest next steps for the project based upon our results at each milestone. All EDA and feature composition steps were done without the use of AI. For any code in the model training pipeline, as well as summary text that AI generated, we fully read through the results and steps to ensure that there was no data leakage, unsound conclusions, or incorrect assumptions. 
+We primarily used Claude Code to assist with generating the modeling pipeline, and to suggest next steps for the project based upon our results at each milestone. All EDA and feature composition steps were done without the use of AI. For any code in the model training pipeline, as well as summary text that AI generated, we fully read through the results and steps to ensure that there was no data leakage, unsound conclusions, or incorrect assumptions. All text was reviewed independently several times and revised substantially for comprehension, clarity, and verification. 
 
 # References
 

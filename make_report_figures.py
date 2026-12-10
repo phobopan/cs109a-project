@@ -148,14 +148,16 @@ totals = panel["total"][panel["total"] > 0]
 ax[0].hist(np.log10(totals), bins=45, color=C1, edgecolor="white", linewidth=0.3)
 top = ax[0].get_ylim()[1]
 ax[0].set_ylim(0, top * 1.22)
+# The reference lines are annotations, not a second data series, so they wear the text
+# ink rather than a series colour: legible in print and in greyscale.
 overall_median = panel["total"].median()
 numbers["n_zero_surveys"] = int((panel["total"] == 0).sum())
-ax[0].axvline(np.log10(overall_median), color=C2, lw=1.2, ls="--")
-ax[0].annotate(f"median {overall_median:,.0f}", (np.log10(overall_median) - 0.25, top * 1.10),
-               color=C2, fontsize=7.5, ha="right")
-ax[0].axvline(np.log10(totals.max()), color=C2, lw=1.2, ls="--")
-ax[0].annotate(f"max {totals.max():,.0f}", (np.log10(totals.max()) - 0.25, top * 0.55),
-               color=C2, fontsize=7.5, ha="right")
+for value, label, height in [(overall_median, f"median {overall_median:,.0f}", 1.10),
+                             (totals.max(), f"max {totals.max():,.0f}", 0.93)]:
+    ax[0].axvline(np.log10(value), color=INK, lw=1.1, ls=(0, (4, 2)))
+    ax[0].annotate(label, (np.log10(value) - 0.25, top * height), color=INK,
+                   fontsize=7.5, ha="right",
+                   bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none", alpha=0.85))
 ax[0].set_xticks([0, 1, 2, 3, 4, 5])
 ax[0].set_xticklabels(["1", "10", "100", "1k", "10k", "100k"])
 ax[0].set_xlabel("items per survey (log scale)")
@@ -169,11 +171,12 @@ for axis, frame, r, title in [
                  color=C1, linewidths=0)
     axis.set_title(title, loc="left")
     axis.annotate(f"r = {r:+.2f}", xy=(0.05, 0.88), xycoords="axes fraction",
-                  fontsize=8.5, color=C2, weight="bold")
+                  fontsize=9, color=INK, weight="bold",
+                  bbox=dict(boxstyle="square,pad=0.2", fc="white", ec="none", alpha=0.85))
 ax[1].set_xlabel("previous survey, log1p")
 ax[1].set_ylabel("this survey, log1p")
-ax[2].set_xlabel("previous survey, centred")
-ax[2].set_ylabel("this survey, centred")
+ax[2].set_xlabel("previous survey, centered")
+ax[2].set_ylabel("this survey, centered")
 fig.tight_layout(w_pad=1.5)
 fig.savefig("figures/ms4_fig1_target_and_structure.png")
 plt.close(fig)

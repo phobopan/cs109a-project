@@ -182,11 +182,37 @@ def _read_odims(data_dir: str) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
+# OSPAR records two different beaches under the identifier UK059: Jackson's Bay
+# North on the Yorkshire coast and Kilnsea Beach on the Humber, about 78 km
+# apart and surveyed in the same seasons rather than one succeeding the other.
+# Keying on the identifier merges them, so lag features for those rows are
+# computed across two sites; keying on the name instead would split DK004,
+# which is one beach whose name was corrected. Testing every beach by the
+# spread of its four 100 m coordinates, UK059 spans 0.689 degrees while the
+# next largest spans 0.0032 -- two orders of magnitude -- so this is the only
+# case, bar four beaches that carry no usable coordinates at all.
+#
+# The observations are sound; only the key is wrong. Relabelling rather than
+# dropping keeps all three Kilnsea surveys in the panel, and they fall out of
+# the modelling set anyway once min_surveys applies.
+SPLIT_IDS = {"UK059": ("Kilnsea", "UK059B")}
+
+
+def correct_beach_ids(df: pd.DataFrame) -> pd.DataFrame:
+    """Give each physical beach its own identifier. See :data:`SPLIT_IDS`."""
+    df = df.copy()
+    names = df["Beach name"].astype(str).str.strip()
+    for original, (prefix, replacement) in SPLIT_IDS.items():
+        mask = (df["Beach ID"] == original) & names.str.startswith(prefix)
+        df.loc[mask, "Beach ID"] = replacement
+    return df
+
+
 def _read_processed(path: str) -> pd.DataFrame:
     """Read the committed panel, already merged, cleaned and redacted."""
     df = pd.read_csv(path, low_memory=False)
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
-    return df
+    return correct_beach_ids(df)
 
 
 def load_panel(data_dir: str = DATA_DIR, min_surveys: int = 0,
@@ -272,6 +298,7 @@ def load_panel(data_dir: str = DATA_DIR, min_surveys: int = 0,
     df["in_standard_period"] = df["Period"].isin([1, 2, 3, 4])
 
     df = redact_emails(df)
+    df = correct_beach_ids(df)
     df = df.sort_values(["Beach ID", "date"]).reset_index(drop=True)
 
     if min_surveys > 1:
